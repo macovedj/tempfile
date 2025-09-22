@@ -15,6 +15,7 @@ pub fn create(
     if permissions.map_or(false, |p| p.readonly()) {
         return not_supported("changing permissions is not supported on this platform");
     }
+    dbg!(&path);
     fs::create_dir(&path)
         .with_err_path(|| &path)
         .map(|_| TempDir {

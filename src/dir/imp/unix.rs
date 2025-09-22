@@ -8,6 +8,7 @@ pub fn create(
     permissions: Option<&std::fs::Permissions>,
     disable_cleanup: bool,
 ) -> io::Result<TempDir> {
+    dbg!("create", &path);
     let mut dir_options = std::fs::DirBuilder::new();
     #[cfg(not(target_os = "wasi"))]
     {

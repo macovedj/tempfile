@@ -596,6 +596,7 @@ impl<'a, 'b> Builder<'a, 'b> {
     ///
     /// [resource-leaking]: struct.TempDir.html#resource-leaking
     pub fn tempdir(&self) -> io::Result<TempDir> {
+        dbg!("hoho");
         self.tempdir_in(env::temp_dir())
     }
 
@@ -622,12 +623,13 @@ impl<'a, 'b> Builder<'a, 'b> {
     ///
     /// [resource-leaking]: struct.TempDir.html#resource-leaking
     pub fn tempdir_in<P: AsRef<Path>>(&self, dir: P) -> io::Result<TempDir> {
+        dbg!("temp dir in");
         util::create_helper(
             dir.as_ref(),
             self.prefix,
             self.suffix,
             self.random_len,
-            |path| dir::create(path, self.permissions.as_ref(), self.disable_cleanup),
+            |path| { dbg!(&path); dir::create(path, self.permissions.as_ref(), self.disable_cleanup)},
         )
     }
 

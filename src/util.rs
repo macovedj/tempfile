@@ -42,9 +42,11 @@ pub fn create_helper<R>(
         1
     };
 
+    dbg!("down here");
     // We fork the fastrand rng.
     let mut rng = fastrand::Rng::new();
     for i in 0..num_retries {
+        dbg!(&i);
         // If we fail to create the file the first three times, re-seed from system randomness in
         // case an attacker is predicting our randomness (fastrand is predictable). If re-seeding
         // doesn't help, either:
@@ -65,6 +67,7 @@ pub fn create_helper<R>(
         let _ = i; // avoid unused variable warning for the above.
 
         let path = base.join(tmpname(&mut rng, prefix, suffix, random_len));
+        dbg!(&path);
         return match f(path) {
             Err(ref e) if e.kind() == io::ErrorKind::AlreadyExists && num_retries > 1 => continue,
             // AddrInUse can happen if we're creating a UNIX domain socket and

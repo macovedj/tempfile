@@ -36,9 +36,12 @@ pub fn override_temp_dir(path: &Path) -> Result<(), PathBuf> {
 ///
 /// **NOTE:** This function does check if the returned directory exists and/or is writable.
 pub fn temp_dir() -> PathBuf {
+    dbg!("temp dir");
+
+    dbg!(&DEFAULT_TEMPDIR);
     DEFAULT_TEMPDIR
         .get()
-        .map(|p| p.to_owned())
+        .map(|p| {dbg!(&p); p.to_owned()})
         // Don't cache this in case the user uses std::env::set to change the temporary directory.
         .unwrap_or_else(env::temp_dir)
 }
